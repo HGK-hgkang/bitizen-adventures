@@ -1,0 +1,160 @@
+/* app/globals.css */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  --bg-color: #5c94fc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  touch-action: manipulation;
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: 'Press Start 2P', cursive;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.screen-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 16px;
+  color: white;
+  text-align: center;
+}
+
+.loading-screen {
+  background-color: var(--bg-color);
+}
+
+.end-screen--lose {
+  background-color: #111;
+}
+
+.end-screen--win {
+  background-color: #4caf50;
+}
+
+.end-screen h1 {
+  font-size: clamp(18px, 5vw, 28px);
+  margin-bottom: 16px;
+}
+
+.end-screen p {
+  font-size: clamp(10px, 3vw, 14px);
+}
+
+.restart-btn {
+  margin-top: 20px;
+  padding: 12px 20px;
+  font-size: clamp(10px, 3vw, 14px);
+  cursor: pointer;
+  font-family: inherit;
+  border: 3px solid white;
+  background: #333;
+  color: white;
+}
+
+.game-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 8px 12px;
+  gap: 8px;
+}
+
+.game-scaler {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.game-viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  border: 4px solid #111;
+  overflow: hidden;
+  background-color: var(--bg-color);
+}
+
+.hud {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  color: white;
+  font-size: 10px;
+  display: flex;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.hud--powerful {
+  color: gold;
+}
+
+.touch-controls {
+  width: 100%;
+  max-width: 800px;
+  padding: 0 4px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-controls__row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.touch-btn {
+  flex: 1;
+  max-width: 120px;
+  min-height: 56px;
+  font-family: inherit;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+  border: 3px solid rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.touch-btn--jump {
+  max-width: 140px;
+  background: rgba(255, 193, 7, 0.35);
+}
+
+.touch-btn:active {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.touch-hint {
+  margin-top: 8px;
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  line-height: 1.6;
+}
+
+@media (min-width: 900px) {
+  .touch-hint {
+    font-size: 9px;
+  }
+}
